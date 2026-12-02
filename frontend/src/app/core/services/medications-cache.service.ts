@@ -8,16 +8,21 @@ export class MedicationsCacheService {
   private readonly cachedMedications = signal<MedicationResponse[]>([]);
   readonly medications = this.cachedMedications.asReadonly();
 
+  private loaded = false;
+
   constructor(private readonly api: MedicationsApiService) {}
 
   load(force = false): Observable<MedicationResponse[]> {
-    if (!force && this.cachedMedications().length > 0) {
+    if (!force && this.loaded) {
       return new Observable((subscriber) => {
         subscriber.next(this.cachedMedications());
         subscriber.complete();
       });
     }
-    return this.api.list().pipe(tap((medications) => this.cachedMedications.set(medications)));
+    return this.api.list().pipe(tap((medications) => {
+      this.loaded = true;
+      this.cachedMedications.set(medications);
+    }));
   }
 
   create(request: MedicationRequest): Observable<MedicationResponse> {

@@ -12,6 +12,9 @@
   --mm-text-muted: #526579;
   --mm-surface: #ffffff;
   --mm-surface-subtle: #f4f8f8;
+  --mm-warm-background: #f6f3ed;
+  --mm-warm-surface: #fffcf7;
+  --mm-warm-border: #e5ded3;
   --mm-border: #d7e3e3;
   --mm-status-taken: #15803d;
   --mm-status-taken-soft: #dcfce7;
@@ -93,14 +96,16 @@ ion-item-option {
   font-size: 0.875rem;
 }
 
-.ion-page {
+.ion-page,
+.route-content > router-outlet + * {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
 }
 
-.ion-page > ion-content {
+.ion-page > ion-content,
+.route-content > router-outlet + * > ion-content {
   flex: 1 1 auto;
   min-height: 0;
 }

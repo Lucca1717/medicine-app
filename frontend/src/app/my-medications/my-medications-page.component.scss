@@ -1,0 +1,124 @@
+ion-content {
+  --background: var(--mm-warm-background);
+  --color: var(--mm-text);
+}
+
+.today-page {
+  box-sizing: border-box;
+  padding: clamp(1rem, 4vw, 2rem);
+  padding-bottom: 5.5rem;
+}
+
+.welcome h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.welcome p {
+  margin: .4rem 0 1.25rem;
+  color: var(--mm-text-muted);
+  text-transform: capitalize;
+}
+
+.date-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(.2rem, 1vw, .5rem);
+  margin-bottom: 1rem;
+}
+
+.date-button {
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: .4rem 0;
+  border: 1px solid var(--mm-warm-border);
+  border-radius: .75rem;
+  background: var(--mm-warm-surface);
+  color: var(--mm-text-muted);
+  font-family: inherit;
+  cursor: pointer;
+
+  span, strong { display: block; }
+  span { font-size: .7rem; }
+  strong { margin-top: .2rem; font-size: 1rem; }
+
+  &.selected {
+    border-color: var(--mm-primary-strong);
+    background: var(--mm-primary-strong);
+    color: white;
+  }
+
+  &:focus-visible { outline: 2px solid var(--mm-primary-strong); outline-offset: 2px; }
+}
+
+.progress-card {
+  padding: .9rem 1rem;
+  border-radius: 1rem;
+  background: #e4eee8;
+  color: var(--mm-primary-strong);
+
+  h2 { margin: 0 0 .45rem; font-size: .95rem; }
+  progress { display: block; width: 100%; height: .55rem; accent-color: var(--mm-primary-strong); }
+}
+
+.dose-group { margin-top: 1.5rem; }
+
+.group-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .6rem;
+
+  h2 { margin: 0; font-size: 1.2rem; }
+  span { font-size: .875rem; }
+}
+
+.dose-card, .empty-state {
+  border-color: var(--mm-warm-border);
+  background: var(--mm-warm-surface);
+  box-shadow: none;
+}
+
+.dose-card {
+  margin-bottom: .65rem;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+
+  h3 { margin: .4rem 0 .25rem; font-size: 1.15rem; }
+  p { margin: .25rem 0; }
+}
+
+.dose-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.dose-time {
+  color: var(--mm-primary-strong);
+  font-size: 1.35rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-chip { margin: 0; font-size: .75rem; font-weight: 700; }
+.status-taken { --background: var(--mm-status-taken-soft); --color: var(--mm-status-taken); }
+.status-pending { --background: var(--mm-status-pending-soft); --color: var(--mm-status-pending); }
+.status-overdue, .status-skipped { --background: var(--mm-status-missed-soft); --color: var(--mm-status-missed); }
+
+.dose-action:not(:empty) { margin-top: .75rem; }
+.dose-action ion-button { --border-radius: .75rem; margin: 0; text-transform: none; }
+
+.empty-state {
+  padding: 1.5rem 1rem;
+  text-align: center;
+
+  ion-icon { font-size: 1.75rem; color: var(--mm-primary-strong); }
+  h2 { margin: .5rem 0 .25rem; font-size: 1.1rem; }
+  p { margin-bottom: 0; }
+}
